@@ -832,12 +832,10 @@ class TestOtherTypesExactQuerying(PostgreSQLTestCase):
 class TestChecks(PostgreSQLSimpleTestCase):
     def test_field_checks(self):
         class MyModel(PostgreSQLModel):
-            field = ArrayField(models.CharField(max_length=-1))
+            field = ArrayField(models.CharField())
 
-        model = MyModel()
-        errors = model.check()
+        errors = MyModel.check(databases=["default"])
         self.assertEqual(len(errors), 1)
-        # The inner CharField has a non-positive max_length.
         self.assertEqual(errors[0].id, "postgres.E001")
         self.assertIn("max_length", errors[0].msg)
 
@@ -910,14 +908,11 @@ class TestChecks(PostgreSQLSimpleTestCase):
         """
         Nested ArrayFields are permitted.
         """
-
         class MyModel(PostgreSQLModel):
-            field = ArrayField(ArrayField(models.CharField(max_length=-1)))
+            field = ArrayField(ArrayField(models.CharField()))
 
-        model = MyModel()
-        errors = model.check()
+        errors = MyModel.check(databases=["default"])
         self.assertEqual(len(errors), 1)
-        # The inner CharField has a non-positive max_length.
         self.assertEqual(errors[0].id, "postgres.E001")
         self.assertIn("max_length", errors[0].msg)
 
