@@ -158,9 +158,7 @@ class ModuleImportTests(SimpleTestCase):
         cls = import_string(collision_dotpath)
         self.assertEqual(mod, cls)
 
-        self.addCleanup(
-            sys.modules.pop, "utils_tests.test_module.collision.collider", None
-        )
+        self.addCleanup(sys.modules.pop, collision_dotpath, None)
 
     def test_import_string_unloaded_modules(self):
         module_dotpath = "utils_tests"
