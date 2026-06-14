@@ -1870,6 +1870,8 @@ class HorizontalVerticalFilterSeleniumTests(AdminWidgetSeleniumTestCase):
             self.live_server_url
             + reverse("admin:admin_widgets_school_change", args=(self.school.id,))
         )
+        students = self.selenium.find_element(By.CSS_SELECTOR, ".field-students")
+        self.selenium.execute_script("window.scrollTo(0, %s);" % students.location["y"])
         buttons = self.selenium.find_element(
             By.CSS_SELECTOR, "div.selector.stacked ul.selector-chooser"
         )
