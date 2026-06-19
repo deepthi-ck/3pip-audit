@@ -3,7 +3,7 @@ import gc
 from django.core.exceptions import FieldError
 from django.db.models import FETCH_PEERS
 from django.test import SimpleTestCase, TestCase
-from django.test.utils import garbage_collect, ignore_warnings
+from django.test.utils import garbage_collect, ignore_warnings, requires_gil
 from django.utils.deprecation import RemovedInDjango70Warning
 
 from .models import (
@@ -157,6 +157,7 @@ class SelectRelatedTests(TestCase):
         )
         self.assertEqual(s.id + 10, s.a)
 
+    @requires_gil
     def test_select_related_memory_leak(self):
         self.setup_gc_debug()
         list(Species.objects.select_related("genus"))
