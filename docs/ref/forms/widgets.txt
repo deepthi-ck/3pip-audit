@@ -84,7 +84,7 @@ Widgets with choices
 
 There are a group of widgets which deal with choices and present the
 user with a list of options to choose from. These widgets inherit from
-:class:`ChoiceWidget`. The different widgets present this choice
+``ChoiceWidget``. The different widgets present this choice
 differently; the :class:`Select` widget itself uses a ``<select>``
 HTML list representation, while :class:`RadioSelect` uses radio
 buttons.
