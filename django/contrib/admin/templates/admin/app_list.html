@@ -8,11 +8,11 @@
           <a href="{{ app.app_url }}" class="section">{{ app.name }}</a>
         </h2>
         <thead class="visually-hidden">
-          <li>
+          <tr>
             <th scope="col">{% translate 'Model name' %}</th>
             <th scope="col">{% translate 'Add link' %}</th>
             <th scope="col">{% translate 'Change or view list link' %}</th>
-          </li>
+          </tr>
         </thead>
         {% for model in app.models %}
           {% with model_name=model.object_name|lower %}
