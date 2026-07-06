@@ -23,6 +23,7 @@ rather than the HTML rendered to the end-user.
 import copy
 import itertools
 import tempfile
+from io import BytesIO
 from unittest import mock
 
 from django.contrib.auth.models import Permission, User
@@ -1044,6 +1045,28 @@ class ClientTest(TestCase):
                 data={"named_temp_file": test_file},
             )
         self.assertEqual(response.content, b"named_temp_file")
+
+    def test_uploading_file_and_field_with_same_name(self):
+        """
+        A form field and file uploads sharing the same name in a
+        MultiValueDict are both preserved when posted by the test client.
+        """
+        from django.utils.datastructures import MultiValueDict
+
+        file1 = BytesIO(b"file1 content")
+        file1.name = "file1.txt"
+        file2 = BytesIO(b"file2 content")
+        file2.name = "file2.txt"
+        response = self.client.post(
+            "/upload_view/",
+            data=MultiValueDict({"shared": ["field_value", file1, file2]}),
+        )
+        request = response.wsgi_request
+        self.assertEqual(request.POST.getlist("shared"), ["field_value"])
+        self.assertEqual(
+            [f.name for f in request.FILES.getlist("shared")],
+            ["file1.txt", "file2.txt"],
+        )
 
     def test_query_params(self):
         tests = (
